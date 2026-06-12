@@ -1,0 +1,8 @@
+# SECURITY — pin the registry so installs can't be silently redirected to a
+# malicious mirror.
+[install]
+registry = "https://registry.npmjs.org"
+
+# Bun does not run dependency lifecycle/postinstall scripts unless a package is
+# listed in `trustedDependencies` in package.json (default-deny, like pnpm).
+# Keep that list minimal — every entry re-opens install-time script execution.
